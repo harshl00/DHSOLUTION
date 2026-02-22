@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio &amp; Experience | Dhsolution – Udaipur</title>
+    <meta name="description"
+        content="Explore Dhsolution's project portfolio, experience timeline, and demo gallery. Websites, apps, solar projects, and digital tools built for Udaipur businesses.">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { blue: '#0f172a', gold: '#f59e0b', tech: '#3b82f6' }
+                    },
+                    fontFamily: { sans: ['Poppins', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ── Demo Cards ── */
+        .demo-card {
+            transition: all 0.3s cubic-bezier(.25, .8, .25, 1);
+        }
+
+        .demo-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        .demo-card .overlay {
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .demo-card:hover .overlay {
+            opacity: 1;
+        }
+
+        .demo-card img {
+            transition: transform 0.5s ease;
+        }
+
+        .demo-card:hover img {
+            transform: scale(1.07);
+        }
+
+        /* ── Filter Tabs ── */
+        .filter-tab {
+            cursor: pointer;
+            transition: all 0.25s;
+            border: 2px solid transparent;
+        }
+
+        .filter-tab.active {
+            background: #0f172a;
+            color: white;
+            border-color: #0f172a;
+        }
+
+        .filter-tab:not(.active):hover {
+            border-color: #f59e0b;
+            color: #0f172a;
+        }
+
+        /* ── Timeline ── */
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #f59e0b, #3b82f6, #f59e0b);
+            transform: translateX(-50%);
+        }
+
+        .timeline-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #f59e0b;
+            border: 3px solid white;
+            box-shadow: 0 0 0 4px #f59e0b44;
+        }
+
+        /* ── Stat Card ── */
+        .stat-card {
+            background: linear-gradient(135deg, #0f172a, #1e3a5f);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* ── Tech Badge ── */
+        .tech-badge {
+            transition: all 0.2s;
+        }
+
+        .tech-badge:hover {
+            transform: scale(1.1);
+        }
+
+        /* ── Hidden for filter ── */
+        .project-item {
+            transition: all 0.3s;
+        }
+
+        .project-item.hidden-item {
+            display: none;
+        }
+
+        /* ── Scroll top ── */
+        #scrollTop {
+            transition: all 0.3s;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #scrollTop.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 font-sans text-slate-800">
+
+    <!-- ═══════════ NAVIGATION ═══════════ -->
+    <nav class="bg-brand-blue text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="index.html" class="flex items-center gap-2">
+                    <div class="w-9 h-9 bg-brand-gold rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-layer-group text-brand-blue text-lg"></i>
+                    </div>
+                    <span class="font-bold text-2xl tracking-wider">Dh<span
+                            class="text-brand-gold">solution</span></span>
+                </a>
+                <div class="hidden md:flex items-center gap-6">
+                    <a href="index.html#it-solutions" class="text-gray-300 hover:text-white text-sm transition">IT
+                        Services</a>
+                    <a href="index.html#solar" class="text-gray-300 hover:text-white text-sm transition">Solar EPC</a>
+                    <a href="index.html#travel" class="text-gray-300 hover:text-white text-sm transition">Travel</a>
+                    <a href="index.html#contact"
+                        class="bg-brand-gold text-brand-blue font-bold px-5 py-2 rounded-full text-sm hover:bg-amber-400 transition">Contact
+                        Us</a>
+                </div>
+                <a href="index.html"
+                    class="md:hidden text-gray-300 hover:text-white text-sm flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-arrow-left"></i> Back
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ═══════════ PAGE HERO ═══════════ -->
+    <div class="relative bg-brand-blue text-white py-24 overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-0 left-0 w-96 h-96 bg-brand-gold rounded-full -translate-x-1/2 -translate-y-1/2">
+            </div>
+            <div class="absolute bottom-0 right-0 w-80 h-80 bg-blue-600 rounded-full translate-x-1/2 translate-y-1/2">
+            </div>
+        </div>
+        <div class="relative max-w-7xl mx-auto px-4 text-center">
+            <span
+                class="inline-block text-brand-gold font-bold uppercase tracking-widest text-sm bg-white/10 px-4 py-2 rounded-full mb-5"
+                data-aos="fade-down">Our Work</span>
+            <h1 class="text-5xl md:text-6xl font-extrabold mb-5" data-aos="fade-up">
+                Portfolio &amp; <span class="gradient-text">Experience</span>
+            </h1>
+            <p class="text-gray-300 text-lg max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+                3+ years of building digital solutions for Udaipur's businesses. Explore our projects, technologies, and
+                client success stories.
+            </p>
+        </div>
+    </div>
+
+    <!-- ═══════════ EXPERIENCE STATS ═══════════ -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="stat-card rounded-2xl p-6 text-center text-white shadow-xl" data-aos="zoom-in"
+                    data-aos-delay="0">
+                    <i class="fa-solid fa-folder-open text-brand-gold text-3xl mb-3"></i>
+                    <div class="text-4xl font-extrabold text-brand-gold">50+</div>
+                    <div class="text-gray-300 text-sm mt-2">Projects Completed</div>
+                </div>
+                <div class="stat-card rounded-2xl p-6 text-center text-white shadow-xl" data-aos="zoom-in"
+                    data-aos-delay="100">
+                    <i class="fa-solid fa-users text-blue-400 text-3xl mb-3"></i>
+                    <div class="text-4xl font-extrabold text-blue-400">30+</div>
+                    <div class="text-gray-300 text-sm mt-2">Happy Clients</div>
+                </div>
+                <div class="stat-card rounded-2xl p-6 text-center text-white shadow-xl" data-aos="zoom-in"
+                    data-aos-delay="200">
+                    <i class="fa-solid fa-calendar-check text-green-400 text-3xl mb-3"></i>
+                    <div class="text-4xl font-extrabold text-green-400">3+</div>
+                    <div class="text-gray-300 text-sm mt-2">Years in Business</div>
+                </div>
+                <div class="stat-card rounded-2xl p-6 text-center text-white shadow-xl" data-aos="zoom-in"
+                    data-aos-delay="300">
+                    <i class="fa-solid fa-industry text-orange-400 text-3xl mb-3"></i>
+                    <div class="text-4xl font-extrabold text-orange-400">10+</div>
+                    <div class="text-gray-300 text-sm mt-2">Industries Served</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ EXPERIENCE TIMELINE ═══════════ -->
+    <section class="py-20 bg-slate-50">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="text-center mb-14" data-aos="fade-up">
+                <span
+                    class="text-brand-gold font-bold uppercase tracking-widest text-sm bg-amber-50 px-4 py-2 rounded-full">Our
+                    Journey</span>
+                <h2 class="text-4xl font-extrabold text-brand-blue mt-5">Experience Timeline</h2>
+                <div class="h-1 w-24 bg-brand-gold mx-auto mt-5 rounded-full"></div>
+            </div>
+
+            <div class="relative">
+                <!-- Desktop timeline line -->
+                <div class="hidden md:block timeline-line"></div>
+
+                <!-- TIMELINE ITEMS -->
+
+                <!-- 2022 – Foundation -->
+                <div class="flex flex-col md:flex-row items-center gap-6 mb-16" data-aos="fade-right">
+                    <div class="md:w-1/2 md:text-right md:pr-12">
+                        <div class="bg-white rounded-2xl shadow-lg p-7 border-l-4 border-brand-gold">
+                            <div class="text-brand-gold font-extrabold text-sm uppercase tracking-widest mb-2">2022 —
+                                Foundation</div>
+                            <h3 class="text-xl font-bold text-brand-blue mb-2">Dhsolution Established</h3>
+                            <p class="text-gray-500 text-sm">Started as an IT services company in Udaipur with a focus
+                                on affordable website development for local hotels, restaurants, and small businesses.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mt-4 justify-end">
+                                <span
+                                    class="px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-xs font-semibold">HTML/CSS/JS</span>
+                                <span
+                                    class="px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-xs font-semibold">WordPress</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hidden md:flex items-center justify-center z-10">
+                        <div class="timeline-dot"></div>
+                    </div>
+                    <div class="md:w-1/2 md:pl-12 hidden md:block">
+                        <div class="text-4xl font-extrabold text-brand-blue/10">2022</div>
+                    </div>
+                </div>
+
+                <!-- Early 2023 – Hotel Websites -->
+                <div class="flex flex-col md:flex-row-reverse items-center gap-6 mb-16" data-aos="fade-left">
+                    <div class="md:w-1/2 md:text-left md:pl-12">
+                        <div class="bg-white rounded-2xl shadow-lg p-7 border-l-4 border-blue-500">
+                            <div class="text-blue-500 font-extrabold text-sm uppercase tracking-widest mb-2">Early 2023
+                                — Hotel Niche</div>
+                            <h3 class="text-xl font-bold text-brand-blue mb-2">Hotel &amp; Restaurant Websites</h3>
+                            <p class="text-gray-500 text-sm">Specialized in luxury hotel websites and restaurant digital
+                                platforms for Udaipur's hospitality sector. Delivered 10+ hotel websites with booking
+                                systems and gallery features.</p>
+                            <div class="font-bold text-brand-gold text-sm mt-3">10+ Hotel Projects</div>
+                            <div class="flex flex-wrap gap-2 mt-3">
+                                <span
+                                    class="px-3 py-1 bg-purple-50 text-purple-700 rounded-full text-xs font-semibold">React</span>
+                                <span
+                                    class="px-3 py-1 bg-purple-50 text-purple-700 rounded-full text-xs font-semibold">Shopify</span>
+                                <span
+                                    class="px-3 py-1 bg-purple-50 text-purple-700 rounded-full text-xs font-semibold">PHP</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hidden md:flex items-center justify-center z-10">
+                        <div class="timeline-dot" style="background:#3b82f6; box-shadow:0 0 0 4px #3b82f644;"></div>
+                    </div>
+                    <div class="md:w-1/2 md:pr-12 hidden md:block text-right">
+                        <div class="text-4xl font-extrabold text-brand-blue/10">2023</div>
+                    </div>
+                </div>
+
+                <!-- Mid 2023 – QR Menu Launch -->
+                <div class="flex flex-col md:flex-row items-center gap-6 mb-16" data-aos="fade-right">
+                    <div class="md:w-1/2 md:text-right md:pr-12">
+                        <div class="bg-white rounded-2xl shadow-lg p-7 border-l-4 border-green-500">
+                            <div class="text-green-500 font-extrabold text-sm uppercase tracking-widest mb-2">Mid 2023 —
+                                Product Launch</div>
+                            <h3 class="text-xl font-bold text-brand-blue mb-2">QR Menu System ₹2,000</h3>
+                            <p class="text-gray-500 text-sm">Launched our flagship QR digital menu product. Instantly
+                                became popular among Udaipur restaurants. 15+ restaurants adopted the system within 6
+                                months.</p>
+                            <div class="font-bold text-brand-gold text-sm mt-3">15+ Restaurant Clients</div>
+                            <div class="flex flex-wrap gap-2 mt-3 justify-end">
+                                <span
+                                    class="px-3 py-1 bg-green-50 text-green-700 rounded-full text-xs font-semibold">Node.js</span>
+                                <span
+                                    class="px-3 py-1 bg-green-50 text-green-700 rounded-full text-xs font-semibold">MongoDB</span>
+                                <span
+                                    class="px-3 py-1 bg-green-50 text-green-700 rounded-full text-xs font-semibold">PWA</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hidden md:flex items-center justify-center z-10">
+                        <div class="timeline-dot" style="background:#22c55e; box-shadow:0 0 0 4px #22c55e44;"></div>
+                    </div>
+                    <div class="md:w-1/2 md:pl-12 hidden md:block">
+                        <div class="text-4xl font-extrabold text-brand-blue/10">Mid<br>2023</div>
+                    </div>
+                </div>
+
+                <!-- Late 2023 – E-commerce & Fashion -->
+                <div class="flex flex-col md:flex-row-reverse items-center gap-6 mb-16" data-aos="fade-left">
+                    <div class="md:w-1/2 md:text-left md:pl-12">
+                        <div class="bg-white rounded-2xl shadow-lg p-7 border-l-4 border-purple-500">
+                            <div class="text-purple-500 font-extrabold text-sm uppercase tracking-widest mb-2">Late 2023
+                                — E-Commerce</div>
+                            <h3 class="text-xl font-bold text-brand-blue mb-2">Fashion &amp; Retail E-Commerce</h3>
+                            <p class="text-gray-500 text-sm">Expanded into fashion e-commerce stores and retail
+                                websites. Built Shopify and WooCommerce stores for Udaipur's fashion boutiques and
+                                retail businesses.</p>
+                            <div class="font-bold text-brand-gold text-sm mt-3">8+ E-Commerce Stores Built</div>
+                            <div class="flex flex-wrap gap-2 mt-3">
+                                <span
+                                    class="px-3 py-1 bg-purple-50 text-purple-700 rounded-full text-xs font-semibold">Shopify</span>
+                                <span
+                                    class="px-3 py-1 bg-purple-50 text-purple-700 rounded-full text-xs font-semibold">WooCommerce</span>
+                                <span
+                                    class="px-3 py-1 bg-purple-50 text-purple-700 rounded-full text-xs font-semibold">Payment
+                                    Gateway</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hidden md:flex items-center justify-center z-10">
+                        <div class="timeline-dot" style="background:#a855f7; box-shadow:0 0 0 4px #a855f744;"></div>
+                    </div>
+                    <div class="md:w-1/2 md:pr-12 hidden md:block text-right">
+                        <div class="text-4xl font-extrabold text-brand-blue/10">Late<br>2023</div>
+                    </div>
+                </div>
+
+                <!-- 2024 – Solar + App Dev -->
+                <div class="flex flex-col md:flex-row items-center gap-6 mb-16" data-aos="fade-right">
+                    <div class="md:w-1/2 md:text-right md:pr-12">
+                        <div class="bg-white rounded-2xl shadow-lg p-7 border-l-4 border-yellow-500">
+                            <div class="text-yellow-500 font-extrabold text-sm uppercase tracking-widest mb-2">2024 —
+                                Expansion</div>
+                            <h3 class="text-xl font-bold text-brand-blue mb-2">Solar EPC &amp; Mobile Apps</h3>
+                            <p class="text-gray-500 text-sm">Diversified into Solar EPC installations for homes and
+                                commercial buildings. Launched first food delivery app for a local Udaipur restaurant
+                                chain. Branding video service crossed 100+ videos delivered.</p>
+                            <div class="font-bold text-brand-gold text-sm mt-3">Solar + App + 100+ Videos</div>
+                            <div class="flex flex-wrap gap-2 mt-3 justify-end">
+                                <span
+                                    class="px-3 py-1 bg-yellow-50 text-yellow-700 rounded-full text-xs font-semibold">Flutter</span>
+                                <span
+                                    class="px-3 py-1 bg-yellow-50 text-yellow-700 rounded-full text-xs font-semibold">Firebase</span>
+                                <span
+                                    class="px-3 py-1 bg-yellow-50 text-yellow-700 rounded-full text-xs font-semibold">Solar
+                                    EPC</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hidden md:flex items-center justify-center z-10">
+                        <div class="timeline-dot" style="background:#eab308; box-shadow:0 0 0 4px #eab30844;"></div>
+                    </div>
+                    <div class="md:w-1/2 md:pl-12 hidden md:block">
+                        <div class="text-4xl font-extrabold text-brand-blue/10">2024</div>
+                    </div>
+                </div>
+
+                <!-- 2025 – Today -->
+                <div class="flex flex-col md:flex-row-reverse items-center gap-6" data-aos="fade-left">
+                    <div class="md:w-1/2 md:text-left md:pl-12">
+                        <div
+                            class="bg-gradient-to-br from-brand-blue to-blue-900 rounded-2xl shadow-xl p-7 border-l-4 border-brand-gold text-white">
+                            <div class="text-brand-gold font-extrabold text-sm uppercase tracking-widest mb-2">2025 —
+                                Present Day ✨</div>
+                            <h3 class="text-xl font-bold text-white mb-2">Full-Service Digital Agency</h3>
+                            <p class="text-gray-300 text-sm">Now a complete digital agency serving 30+ active clients
+                                across IT, Solar, and Travel. Building larger enterprise platforms and growing our app
+                                development division.</p>
+                            <div class="font-bold text-brand-gold text-sm mt-3">30+ Active Clients | Growing Strong
+                            </div>
+                            <div class="flex flex-wrap gap-2 mt-3">
+                                <span class="px-3 py-1 bg-white/10 text-white rounded-full text-xs font-semibold">React
+                                    / Next.js</span>
+                                <span
+                                    class="px-3 py-1 bg-white/10 text-white rounded-full text-xs font-semibold">Flutter</span>
+                                <span class="px-3 py-1 bg-white/10 text-white rounded-full text-xs font-semibold">AI
+                                    Integration</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hidden md:flex items-center justify-center z-10">
+                        <div class="timeline-dot"
+                            style="width:20px;height:20px;background:#f59e0b; box-shadow:0 0 0 6px #f59e0b44;"></div>
+                    </div>
+                    <div class="md:w-1/2 md:pr-12 hidden md:block text-right">
+                        <div class="text-4xl font-extrabold text-brand-blue/10">2025</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ TECHNOLOGY STACK ═══════════ -->
+    <section class="py-16 bg-brand-blue text-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span class="text-brand-gold font-bold uppercase tracking-widest text-sm">Our Toolkit</span>
+                <h2 class="text-3xl font-extrabold mt-3">Technologies We Master</h2>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Web Dev -->
+                <div class="bg-white/5 backdrop-blur rounded-2xl p-6 border border-white/10" data-aos="fade-up"
+                    data-aos-delay="0">
+                    <h4 class="font-bold text-brand-gold mb-4 flex items-center gap-2"><i class="fa-solid fa-globe"></i>
+                        Web Dev</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="tech-badge px-3 py-1 bg-orange-500/20 text-orange-300 rounded-full text-xs">HTML/CSS</span>
+                        <span
+                            class="tech-badge px-3 py-1 bg-yellow-500/20 text-yellow-300 rounded-full text-xs">JavaScript</span>
+                        <span
+                            class="tech-badge px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-xs">React</span>
+                        <span
+                            class="tech-badge px-3 py-1 bg-gray-500/20 text-gray-300 rounded-full text-xs">Next.js</span>
+                        <span class="tech-badge px-3 py-1 bg-blue-600/20 text-blue-300 rounded-full text-xs">PHP</span>
+                        <span
+                            class="tech-badge px-3 py-1 bg-indigo-500/20 text-indigo-300 rounded-full text-xs">Tailwind</span>
+                    </div>
+                </div>
+                <!-- CMS & E-com -->
+                <div class="bg-white/5 backdrop-blur rounded-2xl p-6 border border-white/10" data-aos="fade-up"
+                    data-aos-delay="100">
+                    <h4 class="font-bold text-brand-gold mb-4 flex items-center gap-2"><i class="fa-solid fa-store"></i>
+                        CMS / E-Com</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="tech-badge px-3 py-1 bg-green-500/20 text-green-300 rounded-full text-xs">WordPress</span>
+                        <span
+                            class="tech-badge px-3 py-1 bg-teal-500/20 text-teal-300 rounded-full text-xs">Shopify</span>
+                        <span
+                            class="tech-badge px-3 py-1 bg-purple-500/20 text-purple-300 rounded-full text-xs">WooCommerce</span>
+                        <span
+                            class="tech-badge px-3 py-1 bg-pink-500/20 text-pink-300 rounded-full text-xs">Razorpay</span>
+                    </div>
+                </div>
+                <!-- Mobile Apps -->
+                <div class="bg-white/5 backdrop-blur rounded-2xl p-6 border border-white/10" data-aos="fade-up"
+                    data-aos-delay="200">
+                    <h4 class="font-bold text-brand-gold mb-4 flex items-center gap-2"><i
+                            class="fa-solid fa-mobile-screen"></i> Mobile Apps</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="tech-badge px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-xs">Flutter</span>
+                        <span
+                            class="tech-badge px-3 py-1 bg-yellow-500/20 text-yellow-300 rounded-full text-xs">Firebase</span>
+                        <span
+                            class="tech-badge px-3 py-1 bg-green-500/20 text-green-300 rounded-full text-xs">Android</span>
+                        <span class="tech-badge px-3 py-1 bg-gray-500/20 text-gray-300 rounded-full text-xs">iOS</span>
+                        <span class="tech-badge px-3 py-1 bg-orange-500/20 text-orange-300 rounded-full text-xs">REST
+                            API</span>
+                    </div>
+                </div>
+                <!-- Backend & DB -->
+                <div class="bg-white/5 backdrop-blur rounded-2xl p-6 border border-white/10" data-aos="fade-up"
+                    data-aos-delay="300">
+                    <h4 class="font-bold text-brand-gold mb-4 flex items-center gap-2"><i
+                            class="fa-solid fa-server"></i> Backend / DB</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="tech-badge px-3 py-1 bg-green-600/20 text-green-300 rounded-full text-xs">Node.js</span>
+                        <span
+                            class="tech-badge px-3 py-1 bg-green-500/20 text-green-300 rounded-full text-xs">MongoDB</span>
+                        <span
+                            class="tech-badge px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-xs">MySQL</span>
+                        <span
+                            class="tech-badge px-3 py-1 bg-orange-500/20 text-orange-300 rounded-full text-xs">AWS</span>
+                        <span
+                            class="tech-badge px-3 py-1 bg-indigo-500/20 text-indigo-300 rounded-full text-xs">cPanel</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ PROJECT GALLERY WITH FILTER ═══════════ -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span
+                    class="text-brand-tech font-bold uppercase tracking-widest text-sm bg-blue-50 px-4 py-2 rounded-full">Portfolio</span>
+                <h2 class="text-4xl font-extrabold text-brand-blue mt-5">Project Gallery</h2>
+                <div class="h-1 w-24 bg-brand-gold mx-auto mt-5 rounded-full"></div>
+                <p class="mt-4 text-gray-500 max-w-xl mx-auto">Choose your industry to see projects we've delivered.
+                    Every project is custom-built for the client's exact needs.</p>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12" data-aos="fade-up">
+                <button
+                    class="filter-tab active bg-brand-blue text-white px-5 py-2.5 rounded-full text-sm font-semibold"
+                    onclick="filterProjects('all', this)">All Projects</button>
+                <button
+                    class="filter-tab bg-white border-2 border-gray-200 text-gray-600 px-5 py-2.5 rounded-full text-sm font-semibold"
+                    onclick="filterProjects('hotel', this)">Hotels &amp; Restaurants</button>
+                <button
+                    class="filter-tab bg-white border-2 border-gray-200 text-gray-600 px-5 py-2.5 rounded-full text-sm font-semibold"
+                    onclick="filterProjects('ecommerce', this)">E-Commerce</button>
+                <button
+                    class="filter-tab bg-white border-2 border-gray-200 text-gray-600 px-5 py-2.5 rounded-full text-sm font-semibold"
+                    onclick="filterProjects('app', this)">Mobile Apps</button>
+                <button
+                    class="filter-tab bg-white border-2 border-gray-200 text-gray-600 px-5 py-2.5 rounded-full text-sm font-semibold"
+                    onclick="filterProjects('solar', this)">Solar</button>
+                <button
+                    class="filter-tab bg-white border-2 border-gray-200 text-gray-600 px-5 py-2.5 rounded-full text-sm font-semibold"
+                    onclick="filterProjects('branding', this)">Branding</button>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projectsGrid">
+
+                <!-- Project 1: Luxury Hotel Website -->
+                <div class="project-item demo-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="hotel"
+                    data-aos="fade-up" data-aos-delay="0">
+                    <div class="h-52 relative overflow-hidden">
+                        <img src="images/hotel_website.png" alt="Luxury Hotel Website"
+                            class="w-full h-full object-cover">
+                        <div class="overlay absolute inset-0 bg-brand-blue/80 flex items-center justify-center">
+                            <span
+                                class="text-white font-bold border-2 border-white px-5 py-2.5 rounded-full text-sm hover:bg-white hover:text-brand-blue transition">View
+                                Project</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-3">
+                            <h3 class="font-bold text-lg text-brand-blue">Luxury Hotel Website</h3>
+                            <span
+                                class="text-xs font-bold bg-blue-100 text-blue-800 px-2.5 py-1 rounded-full flex-shrink-0 ml-2">Web
+                                Dev</span>
+                        </div>
+                        <p class="text-sm text-gray-500 mb-4">Full booking engine, gallery, amenities showcase, and
+                            WhatsApp integration for a 5-star heritage hotel in Udaipur.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">React</span>
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">Razorpay</span>
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">MySQL</span>
+                        </div>
+                        <div class="flex items-center justify-between text-xs text-gray-400">
+                            <span><i class="fa-solid fa-calendar mr-1"></i> March 2023</span>
+                            <span><i class="fa-solid fa-star text-brand-gold mr-1"></i> 5.0 Rating</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: QR Menu System -->
+                <div class="project-item demo-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="hotel"
+                    data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-52 relative overflow-hidden">
+                        <img src="images/qr_menu.png" alt="QR Menu System" class="w-full h-full object-cover">
+                        <div
+                            class="overlay absolute inset-0 bg-brand-blue/80 flex items-center justify-center flex-col gap-3">
+                            <span class="text-brand-gold font-bold text-xl">₹2,000</span>
+                            <span
+                                class="text-white font-bold border-2 border-white px-5 py-2.5 rounded-full text-sm hover:bg-white hover:text-brand-blue transition">See
+                                Demo</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-3">
+                            <h3 class="font-bold text-lg text-brand-blue">QR Digital Menu</h3>
+                            <span
+                                class="text-xs font-bold bg-green-100 text-green-800 px-2.5 py-1 rounded-full flex-shrink-0 ml-2">Product</span>
+                        </div>
+                        <p class="text-sm text-gray-500 mb-4">Touchless, fast, mobile-first digital menu solution. 15+
+                            restaurants deployed. Real-time updates, multiple categories, admin dashboard.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">Node.js</span>
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">MongoDB</span>
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">PWA</span>
+                        </div>
+                        <div class="flex items-center justify-between text-xs text-gray-400">
+                            <span><i class="fa-solid fa-calendar mr-1"></i> June 2023</span>
+                            <span><i class="fa-solid fa-users mr-1"></i> 15+ Clients</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Fashion E-commerce -->
+                <div class="project-item demo-card bg-white rounded-2xl shadow-lg overflow-hidden"
+                    data-category="ecommerce" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-52 relative overflow-hidden">
+                        <img src="images/fashion_ecommerce.png" alt="Fashion E-Commerce"
+                            class="w-full h-full object-cover">
+                        <div class="overlay absolute inset-0 bg-brand-blue/80 flex items-center justify-center">
+                            <span
+                                class="text-white font-bold border-2 border-white px-5 py-2.5 rounded-full text-sm hover:bg-white hover:text-brand-blue transition">View
+                                Project</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-3">
+                            <h3 class="font-bold text-lg text-brand-blue">Fashion Boutique Store</h3>
+                            <span
+                                class="text-xs font-bold bg-purple-100 text-purple-800 px-2.5 py-1 rounded-full flex-shrink-0 ml-2">E-Commerce</span>
+                        </div>
+                        <p class="text-sm text-gray-500 mb-4">Elegant e-commerce store for Indian ethnic wear. Cart,
+                            wishlist, Razorpay payment, admin inventory management.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">Shopify</span>
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">Razorpay</span>
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">Instagram API</span>
+                        </div>
+                        <div class="flex items-center justify-between text-xs text-gray-400">
+                            <span><i class="fa-solid fa-calendar mr-1"></i> Oct 2023</span>
+                            <span><i class="fa-solid fa-arrow-trend-up text-green-500 mr-1"></i> 3x Sales Growth</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4: Food Delivery App -->
+                <div class="project-item demo-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="app"
+                    data-aos="fade-up" data-aos-delay="0">
+                    <div class="h-52 relative overflow-hidden bg-gray-50">
+                        <img src="images/mobile_app.png" alt="Food Delivery App"
+                            class="w-full h-full object-contain p-4">
+                        <div class="overlay absolute inset-0 bg-brand-blue/80 flex items-center justify-center">
+                            <span
+                                class="text-white font-bold border-2 border-white px-5 py-2.5 rounded-full text-sm hover:bg-white hover:text-brand-blue transition">View
+                                App</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-3">
+                            <h3 class="font-bold text-lg text-brand-blue">Local Food Delivery App</h3>
+                            <span
+                                class="text-xs font-bold bg-indigo-100 text-indigo-800 px-2.5 py-1 rounded-full flex-shrink-0 ml-2">App
+                                Dev</span>
+                        </div>
+                        <p class="text-sm text-gray-500 mb-4">Complete food ordering &amp; delivery app for a local
+                            restaurant chain. Real-time tracking, OTP login, multiple payment options.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">Flutter</span>
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">Firebase</span>
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">Google Maps</span>
+                        </div>
+                        <div class="flex items-center justify-between text-xs text-gray-400">
+                            <span><i class="fa-solid fa-calendar mr-1"></i> Jan 2024</span>
+                            <span><i class="fa-solid fa-download mr-1"></i> 500+ Downloads</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5: Solar Installation -->
+                <div class="project-item demo-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="solar"
+                    data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-52 relative overflow-hidden">
+                        <img src="images/solar_epc.png" alt="Solar Installation" class="w-full h-full object-cover">
+                        <div class="overlay absolute inset-0 bg-brand-blue/80 flex items-center justify-center">
+                            <span
+                                class="text-white font-bold border-2 border-white px-5 py-2.5 rounded-full text-sm">View
+                                Project</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-3">
+                            <h3 class="font-bold text-lg text-brand-blue">Commercial Solar EPC</h3>
+                            <span
+                                class="text-xs font-bold bg-yellow-100 text-yellow-800 px-2.5 py-1 rounded-full flex-shrink-0 ml-2">Solar
+                                EPC</span>
+                        </div>
+                        <p class="text-sm text-gray-500 mb-4">50kW rooftop solar system for a commercial warehouse in
+                            Udaipur. Full EPC — design, supply, install, and commissioning.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">Grid-tied</span>
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">Net Metering</span>
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">AMC</span>
+                        </div>
+                        <div class="flex items-center justify-between text-xs text-gray-400">
+                            <span><i class="fa-solid fa-calendar mr-1"></i> Mar 2024</span>
+                            <span><i class="fa-solid fa-leaf text-green-500 mr-1"></i> 60% Bill Reduction</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6: Festival Branding -->
+                <div class="project-item demo-card bg-white rounded-2xl shadow-lg overflow-hidden"
+                    data-category="branding" data-aos="fade-up" data-aos-delay="200">
+                    <div
+                        class="h-52 relative overflow-hidden bg-gradient-to-br from-orange-400 to-pink-600 flex items-center justify-center">
+                        <div class="text-white text-center p-6">
+                            <i class="fa-solid fa-video text-6xl mb-3 opacity-80"></i>
+                            <div class="text-2xl font-extrabold">100+ Videos</div>
+                            <div class="text-sm opacity-80">Delivered</div>
+                        </div>
+                        <div class="overlay absolute inset-0 bg-brand-blue/80 flex items-center justify-center">
+                            <span
+                                class="text-white font-bold border-2 border-white px-5 py-2.5 rounded-full text-sm">View
+                                Samples</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-3">
+                            <h3 class="font-bold text-lg text-brand-blue">Festival Branding Videos</h3>
+                            <span
+                                class="text-xs font-bold bg-orange-100 text-orange-800 px-2.5 py-1 rounded-full flex-shrink-0 ml-2">Branding</span>
+                        </div>
+                        <p class="text-sm text-gray-500 mb-4">100+ custom branding reels delivered for Diwali, Holi,
+                            Eid, and seasonal sales. Logo integration, custom music, and social-ready format.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">After Effects</span>
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">Premiere Pro</span>
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">Canva Pro</span>
+                        </div>
+                        <div class="flex items-center justify-between text-xs text-gray-400">
+                            <span><i class="fa-solid fa-calendar mr-1"></i> Ongoing</span>
+                            <span><i class="fa-solid fa-fire text-orange-500 mr-1"></i> ₹300/video</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 7: Bakery Website -->
+                <div class="project-item demo-card bg-white rounded-2xl shadow-lg overflow-hidden"
+                    data-category="ecommerce" data-aos="fade-up" data-aos-delay="0">
+                    <div
+                        class="h-52 relative overflow-hidden bg-gradient-to-br from-amber-100 to-orange-200 flex items-center justify-center">
+                        <div class="text-center">
+                            <i class="fa-solid fa-cake-candles text-6xl text-orange-600 mb-2"></i>
+                            <div class="text-orange-800 font-bold">Artisan Bakery</div>
+                        </div>
+                        <div class="overlay absolute inset-0 bg-brand-blue/80 flex items-center justify-center">
+                            <span
+                                class="text-white font-bold border-2 border-white px-5 py-2.5 rounded-full text-sm">View
+                                Project</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-3">
+                            <h3 class="font-bold text-lg text-brand-blue">Artisan Bakery Website</h3>
+                            <span
+                                class="text-xs font-bold bg-blue-100 text-blue-800 px-2.5 py-1 rounded-full flex-shrink-0 ml-2">Web
+                                Dev</span>
+                        </div>
+                        <p class="text-sm text-gray-500 mb-4">Mouth-watering website for a local Udaipur bakery with
+                            online ordering, custom cake booking form, and WhatsApp order integration.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">WordPress</span>
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">WooCommerce</span>
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">WhatsApp API</span>
+                        </div>
+                        <div class="flex items-center justify-between text-xs text-gray-400">
+                            <span><i class="fa-solid fa-calendar mr-1"></i> Aug 2023</span>
+                            <span><i class="fa-solid fa-star text-brand-gold mr-1"></i> 4.8 Rating</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 8: Service Booking App -->
+                <div class="project-item demo-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="app"
+                    data-aos="fade-up" data-aos-delay="100">
+                    <div
+                        class="h-52 relative overflow-hidden bg-gradient-to-br from-indigo-900 to-purple-900 flex items-center justify-center">
+                        <div class="text-white text-center">
+                            <i class="fa-solid fa-wrench text-5xl mb-2 text-indigo-300"></i>
+                            <div class="font-bold">Service Booking App</div>
+                        </div>
+                        <div class="overlay absolute inset-0 bg-brand-blue/80 flex items-center justify-center">
+                            <span
+                                class="text-white font-bold border-2 border-white px-5 py-2.5 rounded-full text-sm">View
+                                App</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-3">
+                            <h3 class="font-bold text-lg text-brand-blue">Home Services App</h3>
+                            <span
+                                class="text-xs font-bold bg-indigo-100 text-indigo-800 px-2.5 py-1 rounded-full flex-shrink-0 ml-2">App
+                                Dev</span>
+                        </div>
+                        <p class="text-sm text-gray-500 mb-4">On-demand service booking app connecting homeowners with
+                            plumbers, electricians, and cleaners in Udaipur. Live tracking and ratings system.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">Flutter</span>
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">Node.js</span>
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">MongoDB</span>
+                        </div>
+                        <div class="flex items-center justify-between text-xs text-gray-400">
+                            <span><i class="fa-solid fa-calendar mr-1"></i> Jun 2024</span>
+                            <span><i class="fa-solid fa-users mr-1"></i> 200+ Users</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 9: Residential Solar -->
+                <div class="project-item demo-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="solar"
+                    data-aos="fade-up" data-aos-delay="200">
+                    <div
+                        class="h-52 relative overflow-hidden bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center">
+                        <div class="text-white text-center">
+                            <i class="fa-solid fa-sun text-7xl mb-2 opacity-80"></i>
+                            <div class="font-bold text-lg">5kW – 10kW Systems</div>
+                        </div>
+                        <div class="overlay absolute inset-0 bg-brand-blue/80 flex items-center justify-center">
+                            <span
+                                class="text-white font-bold border-2 border-white px-5 py-2.5 rounded-full text-sm">View
+                                Projects</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-3">
+                            <h3 class="font-bold text-lg text-brand-blue">Residential Solar Projects</h3>
+                            <span
+                                class="text-xs font-bold bg-yellow-100 text-yellow-800 px-2.5 py-1 rounded-full flex-shrink-0 ml-2">Solar
+                                EPC</span>
+                        </div>
+                        <p class="text-sm text-gray-500 mb-4">5kW–10kW rooftop solar systems for residences across
+                            Udaipur. Grid-tied, net metering, DISCOM approved, 5-year workmanship warranty.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">On-grid</span>
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">DISCOM Approved</span>
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">Subsidy Assistance</span>
+                        </div>
+                        <div class="flex items-center justify-between text-xs text-gray-400">
+                            <span><i class="fa-solid fa-calendar mr-1"></i> 2024 – Ongoing</span>
+                            <span><i class="fa-solid fa-home mr-1"></i> 10+ Homes</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ CTA SECTION ═══════════ -->
+    <section class="py-20 bg-gradient-to-br from-brand-gold via-amber-400 to-orange-400">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-4xl font-extrabold text-brand-blue mb-5" data-aos="zoom-in">Ready to Build Your Project?
+            </h2>
+            <p class="text-brand-blue/80 mb-8 text-lg" data-aos="fade-up" data-aos-delay="100">We can customize any of
+                these solutions for your specific business within days. Let's talk!</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4" data-aos="fade-up" data-aos-delay="200">
+                <a href="index.html#contact"
+                    class="bg-brand-blue text-white px-10 py-4 rounded-full font-bold hover:bg-slate-900 transition shadow-xl text-base">
+                    <i class="fa-solid fa-paper-plane mr-2"></i> Get a Free Quote
+                </a>
+                <a href="https://wa.me/917575882581" target="_blank"
+                    class="bg-green-500 text-white px-10 py-4 rounded-full font-bold hover:bg-green-600 transition shadow-xl text-base">
+                    <i class="fa-brands fa-whatsapp mr-2 text-xl"></i> WhatsApp Us Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ FOOTER ═══════════ -->
+    <footer class="bg-brand-blue text-white py-10 text-center">
+        <div class="flex items-center justify-center gap-2 mb-3">
+            <div class="w-8 h-8 bg-brand-gold rounded-lg flex items-center justify-center">
+                <i class="fa-solid fa-layer-group text-brand-blue"></i>
+            </div>
+            <span class="font-bold text-xl">Dh<span class="text-brand-gold">solution</span></span>
+        </div>
+        <p class="text-gray-400 text-sm">&copy; 2025 Dhsolution. All rights reserved. | B-17 Pratap Nagar, Udaipur,
+            Rajasthan</p>
+    </footer>
+
+    <!-- Scroll to Top -->
+    <button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"
+        class="fixed bottom-8 right-8 w-12 h-12 bg-brand-gold text-brand-blue rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition z-50 font-bold">
+        <i class="fa-solid fa-chevron-up"></i>
+    </button>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 700, once: true, offset: 60 });
+
+        // Scroll to top
+        window.addEventListener('scroll', () => {
+            document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 300);
+        });
+
+        // Project Filter
+        function filterProjects(category, btn) {
+            // Update tabs
+            document.querySelectorAll('.filter-tab').forEach(t => {
+                t.classList.remove('active', 'bg-brand-blue', 'text-white');
+                t.classList.add('bg-white', 'text-gray-600');
+            });
+            btn.classList.add('active', 'bg-brand-blue', 'text-white');
+            btn.classList.remove('bg-white', 'text-gray-600');
+
+            // Filter items
+            document.querySelectorAll('.project-item').forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.classList.remove('hidden-item');
+                } else {
+                    item.classList.add('hidden-item');
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

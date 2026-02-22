@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dhsolution | IT, Solar &amp; Travel Solutions in Udaipur</title>
+    <meta name="description"
+        content="Dhsolution – Udaipur's trusted partner for IT software development, Solar EPC installation, and Travel & Hospitality solutions. Custom websites, apps, and QR menus.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#0f172a',
+                            gold: '#f59e0b',
+                            light: '#f8fafc',
+                            solar: '#eab308',
+                            tech: '#3b82f6',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* ── Hero ── */
+        .hero-overlay {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.60) 60%, rgba(245, 158, 11, 0.20) 100%);
+        }
+
+        /* ── Nav ── */
+        .nav-scrolled {
+            background: rgba(15, 23, 42, 0.97) !important;
+            backdrop-filter: blur(12px);
+        }
+
+        /* ── Gradient Text ── */
+        .gradient-text {
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ── Service Cards ── */
+        .service-card {
+            transition: all 0.35s cubic-bezier(.25, .8, .25, 1);
+            border: 1px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: #f59e0b55;
+            box-shadow: 0 20px 60px -15px rgba(245, 158, 11, 0.25);
+        }
+
+        /* ── Offer Cards ── */
+        .offer-card {
+            transition: all 0.3s ease;
+        }
+
+        .offer-card:hover {
+            transform: scale(1.03);
+            border-color: #f59e0b;
+            box-shadow: 0 15px 40px rgba(245, 158, 11, 0.2);
+        }
+
+        /* ── Stats Number ── */
+        .stat-number {
+            background: linear-gradient(135deg, #f59e0b, #f97316);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ── Section divider ── */
+        .section-divider {
+            background: linear-gradient(90deg, transparent, #f59e0b, transparent);
+            height: 1px;
+        }
+
+        /* ── Testimonial ── */
+        .testimonial-card {
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ── Floating Badges ── */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .float-badge {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .float-badge-2 {
+            animation: float 3s ease-in-out infinite 1s;
+        }
+
+        .float-badge-3 {
+            animation: float 3s ease-in-out infinite 2s;
+        }
+
+        /* ── Why Us Icon Box ── */
+        .why-icon-box {
+            background: linear-gradient(135deg, #0f172a, #1e3a5f);
+            transition: all 0.3s ease;
+        }
+
+        .why-icon-box:hover {
+            transform: scale(1.05);
+        }
+
+        /* ── Pulse Dot ── */
+        @keyframes pulse-ring {
+            0% {
+                box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.5);
+            }
+
+            70% {
+                box-shadow: 0 0 0 12px rgba(245, 158, 11, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+            }
+        }
+
+        .pulse-dot {
+            animation: pulse-ring 2s infinite;
+        }
+
+        /* ── Scroll to top ── */
+        #scrollTop {
+            transition: all 0.3s ease;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #scrollTop.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+    </style>
+</head>
+
+<body class="font-sans text-slate-800 bg-slate-50">
+
+    <!-- ═══════════ NAVIGATION ═══════════ -->
+    <nav id="navbar" class="bg-brand-blue text-white fixed w-full z-50 shadow-lg transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer"
+                    onclick="window.location.href='index.html'">
+                    <div class="w-9 h-9 bg-brand-gold rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-layer-group text-brand-blue text-lg"></i>
+                    </div>
+                    <span class="font-bold text-2xl tracking-wider">Dh<span
+                            class="text-brand-gold">solution</span></span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-2">
+                        <a href="#home"
+                            class="hover:text-brand-gold px-3 py-2 rounded-md text-sm font-medium transition">Home</a>
+                        <a href="#it-solutions"
+                            class="hover:text-brand-gold px-3 py-2 rounded-md text-sm font-medium transition">IT
+                            Services</a>
+                        <a href="demos.html"
+                            class="hover:text-brand-gold px-3 py-2 rounded-md text-sm font-medium transition flex items-center gap-1">
+                            <i class="fa-solid fa-desktop text-xs"></i> Portfolio
+                        </a>
+                        <a href="#solar"
+                            class="hover:text-brand-gold px-3 py-2 rounded-md text-sm font-medium transition">Solar
+                            EPC</a>
+                        <a href="#travel"
+                            class="hover:text-brand-gold px-3 py-2 rounded-md text-sm font-medium transition">Travel</a>
+                        <a href="#contact"
+                            class="bg-brand-gold text-brand-blue hover:bg-amber-400 px-5 py-2 rounded-full text-sm font-bold transition shadow-lg shadow-amber-900/20">
+                            Contact Us
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" onclick="toggleMobileMenu()"
+                        class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none transition">
+                        <i class="fa-solid fa-bars text-xl" id="menuIcon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div class="md:hidden hidden bg-slate-900 border-t border-gray-700" id="mobile-menu">
+            <div class="px-4 pt-3 pb-4 space-y-1">
+                <a href="#home" onclick="toggleMobileMenu()"
+                    class="text-gray-300 hover:text-white hover:bg-gray-800 block px-3 py-2 rounded-md text-base font-medium transition">Home</a>
+                <a href="#it-solutions" onclick="toggleMobileMenu()"
+                    class="text-gray-300 hover:text-white hover:bg-gray-800 block px-3 py-2 rounded-md text-base font-medium transition">IT
+                    Services</a>
+                <a href="demos.html"
+                    class="text-brand-gold hover:text-white hover:bg-gray-800 block px-3 py-2 rounded-md text-base font-medium transition">Portfolio</a>
+                <a href="#solar" onclick="toggleMobileMenu()"
+                    class="text-gray-300 hover:text-white hover:bg-gray-800 block px-3 py-2 rounded-md text-base font-medium transition">Solar
+                    EPC</a>
+                <a href="#travel" onclick="toggleMobileMenu()"
+                    class="text-gray-300 hover:text-white hover:bg-gray-800 block px-3 py-2 rounded-md text-base font-medium transition">Travel</a>
+                <a href="#contact" onclick="toggleMobileMenu()"
+                    class="mt-2 block w-full text-center bg-brand-gold text-brand-blue font-bold px-3 py-2 rounded-md transition">Contact
+                    Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ═══════════ HERO SECTION ═══════════ -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center bg-cover bg-center"
+        style="background-image: url('images/hero_banner.png');">
+        <div class="absolute inset-0 hero-overlay"></div>
+
+        <!-- Floating badges -->
+        <div class="absolute top-32 left-6 md:left-16 hidden md:block float-badge">
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-3 text-white text-sm">
+                <i class="fa-solid fa-code text-brand-gold mr-2"></i> Web Dev
+            </div>
+        </div>
+        <div class="absolute top-52 right-6 md:right-16 hidden md:block float-badge-2">
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-3 text-white text-sm">
+                <i class="fa-solid fa-sun text-yellow-400 mr-2"></i> Solar EPC
+            </div>
+        </div>
+        <div class="absolute bottom-40 left-8 md:left-20 hidden md:block float-badge-3">
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-3 text-white text-sm">
+                <i class="fa-solid fa-map-location-dot text-orange-400 mr-2"></i> Travel & Tours
+            </div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+            <div class="inline-flex items-center gap-2 bg-brand-gold/20 border border-brand-gold/40 text-brand-gold rounded-full px-4 py-2 text-sm font-semibold mb-6"
+                data-aos="fade-down">
+                <span class="w-2 h-2 bg-brand-gold rounded-full pulse-dot"></span>
+                Udaipur's #1 Digital Solutions Partner
+            </div>
+            <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight" data-aos="fade-up"
+                data-aos-delay="100">
+                Innovating <span class="gradient-text">Udaipur</span><br>One Project at a Time
+            </h1>
+            <p class="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl mx-auto leading-relaxed" data-aos="fade-up"
+                data-aos-delay="200">
+                From custom websites &amp; mobile apps to solar installations &amp; travel services — we power Udaipur's
+                businesses with cutting-edge technology.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4" data-aos="fade-up" data-aos-delay="300">
+                <a href="#it-solutions"
+                    class="bg-brand-gold text-brand-blue font-bold py-4 px-10 rounded-full hover:bg-amber-400 hover:scale-105 transition-all transform shadow-2xl shadow-amber-600/30 text-base">
+                    <i class="fa-solid fa-rocket mr-2"></i> Explore Services
+                </a>
+                <a href="demos.html"
+                    class="bg-white/10 backdrop-blur-sm border-2 border-white/50 text-white font-bold py-4 px-10 rounded-full hover:bg-white hover:text-brand-blue transition-all text-base">
+                    <i class="fa-solid fa-eye mr-2"></i> View Portfolio
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Arrow -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white animate-bounce">
+            <a href="#stats"><i class="fa-solid fa-chevron-down text-2xl opacity-60"></i></a>
+        </div>
+    </section>
+
+    <!-- ═══════════ STATS SECTION ═══════════ -->
+    <section id="stats" class="py-16 bg-brand-blue text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div data-aos="zoom-in" data-aos-delay="0">
+                    <div class="text-5xl font-extrabold stat-number">50+</div>
+                    <div class="mt-2 text-gray-400 text-sm font-medium uppercase tracking-wider">Projects Delivered
+                    </div>
+                </div>
+                <div data-aos="zoom-in" data-aos-delay="100">
+                    <div class="text-5xl font-extrabold stat-number">30+</div>
+                    <div class="mt-2 text-gray-400 text-sm font-medium uppercase tracking-wider">Happy Clients</div>
+                </div>
+                <div data-aos="zoom-in" data-aos-delay="200">
+                    <div class="text-5xl font-extrabold stat-number">3+</div>
+                    <div class="mt-2 text-gray-400 text-sm font-medium uppercase tracking-wider">Years Experience</div>
+                </div>
+                <div data-aos="zoom-in" data-aos-delay="300">
+                    <div class="text-5xl font-extrabold stat-number">10+</div>
+                    <div class="mt-2 text-gray-400 text-sm font-medium uppercase tracking-wider">Industries Served</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ IT SOLUTIONS SECTION ═══════════ -->
+    <section id="it-solutions" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span
+                    class="text-brand-tech font-bold uppercase tracking-widest text-sm bg-blue-50 px-4 py-2 rounded-full">Digital
+                    Growth</span>
+                <h2 class="text-4xl md:text-5xl font-extrabold text-brand-blue mt-5">IT &amp; Software Solutions</h2>
+                <div class="h-1 w-24 bg-brand-gold mx-auto mt-5 rounded-full"></div>
+                <p class="mt-4 text-gray-500 max-w-xl mx-auto">We build high-performance digital tools tailored for
+                    Udaipur's specific industries and modern businesses.</p>
+            </div>
+
+            <!-- Service Cards Row -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <!-- Card 1: Website Dev -->
+                <div class="service-card bg-gradient-to-br from-blue-50 to-white p-8 rounded-2xl shadow-lg"
+                    data-aos="fade-up" data-aos-delay="0">
+                    <div
+                        class="w-14 h-14 bg-blue-600 rounded-2xl flex items-center justify-center mb-5 shadow-lg shadow-blue-200">
+                        <i class="fa-solid fa-globe text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-blue mb-3">Website Development</h3>
+                    <p class="text-gray-500 text-sm mb-4">Custom professional websites for hotels, restaurants, retail
+                        stores, and service businesses.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-semibold">Hotels</span>
+                        <span
+                            class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-semibold">Fashion</span>
+                        <span
+                            class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-semibold">Bakeries</span>
+                        <span
+                            class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-semibold">E-Commerce</span>
+                    </div>
+                </div>
+
+                <!-- Card 2: App Dev -->
+                <div class="service-card bg-gradient-to-br from-purple-50 to-white p-8 rounded-2xl shadow-lg"
+                    data-aos="fade-up" data-aos-delay="100">
+                    <div
+                        class="w-14 h-14 bg-purple-600 rounded-2xl flex items-center justify-center mb-5 shadow-lg shadow-purple-200">
+                        <i class="fa-solid fa-mobile-screen text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-blue mb-3">App Development</h3>
+                    <p class="text-gray-500 text-sm mb-4">Native and hybrid mobile apps for Android & iOS — delivery,
+                        booking, service platforms.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs font-semibold">Android</span>
+                        <span
+                            class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs font-semibold">iOS</span>
+                        <span
+                            class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs font-semibold">Hybrid</span>
+                    </div>
+                </div>
+
+                <!-- Card 3: QR / Digital -->
+                <div class="service-card bg-gradient-to-br from-green-50 to-white p-8 rounded-2xl shadow-lg"
+                    data-aos="fade-up" data-aos-delay="200">
+                    <div
+                        class="w-14 h-14 bg-green-600 rounded-2xl flex items-center justify-center mb-5 shadow-lg shadow-green-200">
+                        <i class="fa-solid fa-qrcode text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-blue mb-3">QR &amp; Digital Tools</h3>
+                    <p class="text-gray-500 text-sm mb-4">Touchless QR menus, digital catalogues, branding videos, and
+                        festival reels for businesses.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-semibold">QR
+                            Menu</span>
+                        <span
+                            class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-semibold">Reels</span>
+                        <span
+                            class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-semibold">Branding</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Image + Offers -->
+            <div class="flex flex-col lg:flex-row gap-12 items-center">
+                <!-- Left: Team Image -->
+                <div class="lg:w-1/2" data-aos="fade-right">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="images/it_team.png" alt="DhSolution IT Team" class="w-full h-80 object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-blue/60 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 text-white">
+                            <div class="text-lg font-bold">Our Expert Team</div>
+                            <div class="text-sm text-gray-300">Building tomorrow's digital solutions today</div>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <a href="demos.html"
+                            class="inline-flex items-center gap-2 text-brand-tech font-bold hover:underline text-base">
+                            View Full Portfolio <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right: Special Offers -->
+                <div class="lg:w-1/2 grid grid-cols-1 sm:grid-cols-2 gap-6" data-aos="fade-left">
+                    <!-- Offer 1: QR Menu -->
+                    <div class="offer-card bg-white p-6 rounded-2xl shadow-xl border-2 border-transparent">
+                        <div class="bg-green-100 text-green-700 text-xs font-bold px-3 py-1 rounded-full w-fit mb-4">
+                            HOTEL SPECIAL</div>
+                        <h3 class="text-xl font-bold text-brand-blue flex items-center gap-2">
+                            <i class="fa-solid fa-qrcode text-brand-gold"></i> QR Menu System
+                        </h3>
+                        <p class="mt-2 text-gray-500 text-sm">Touchless, fast, and modern digital menu for restaurants.
+                        </p>
+                        <div class="mt-4 pb-4 border-b border-gray-100">
+                            <span class="text-4xl font-extrabold text-brand-blue">₹2,000</span>
+                            <span class="text-gray-400 text-xs ml-1">/ setup</span>
+                        </div>
+                        <ul class="mt-3 space-y-2 text-sm text-gray-600">
+                            <li><i class="fa-solid fa-circle-check text-green-500 mr-2"></i>Free Demo Visit</li>
+                            <li><i class="fa-solid fa-circle-check text-green-500 mr-2"></i>Instant Updates</li>
+                            <li><i class="fa-solid fa-circle-check text-green-500 mr-2"></i>Unlimited Categories</li>
+                        </ul>
+                        <a href="#contact"
+                            class="mt-5 block text-center bg-brand-blue text-white py-2.5 rounded-xl text-sm font-bold hover:bg-blue-900 transition">Book
+                            Demo</a>
+                    </div>
+
+                    <!-- Offer 2: Branding Videos -->
+                    <div class="offer-card bg-white p-6 rounded-2xl shadow-xl border-2 border-transparent">
+                        <div class="bg-orange-100 text-orange-700 text-xs font-bold px-3 py-1 rounded-full w-fit mb-4">
+                            BRANDING</div>
+                        <h3 class="text-xl font-bold text-brand-blue flex items-center gap-2">
+                            <i class="fa-solid fa-video text-brand-gold"></i> Festival Reels
+                        </h3>
+                        <p class="mt-2 text-gray-500 text-sm">Custom branding videos for Diwali, Holi, and seasonal
+                            sales.</p>
+                        <div class="mt-4 pb-4 border-b border-gray-100">
+                            <span class="text-4xl font-extrabold text-brand-blue">₹300</span>
+                            <span class="text-gray-400 text-xs ml-1">/ video</span>
+                        </div>
+                        <ul class="mt-3 space-y-2 text-sm text-gray-600">
+                            <li><i class="fa-solid fa-circle-check text-green-500 mr-2"></i>Logo Integration</li>
+                            <li><i class="fa-solid fa-circle-check text-green-500 mr-2"></i>Social Media Ready</li>
+                            <li><i class="fa-solid fa-circle-check text-green-500 mr-2"></i>24hr Delivery</li>
+                        </ul>
+                        <a href="#contact"
+                            class="mt-5 block text-center bg-brand-gold text-brand-blue py-2.5 rounded-xl text-sm font-bold hover:bg-amber-400 transition">Order
+                            Now</a>
+                    </div>
+
+                    <!-- Offer 3: Website Package -->
+                    <div
+                        class="offer-card bg-white p-6 rounded-2xl shadow-xl border-2 border-transparent sm:col-span-2">
+                        <div class="bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full w-fit mb-4">
+                            POPULAR</div>
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-brand-blue flex items-center gap-2">
+                                    <i class="fa-solid fa-globe text-brand-gold"></i> Business Website Package
+                                </h3>
+                                <p class="mt-1 text-gray-500 text-sm">Complete website with domain, hosting, and SEO
+                                    setup for your business.</p>
+                            </div>
+                            <div class="text-right flex-shrink-0">
+                                <span class="text-3xl font-extrabold text-brand-blue">₹5,999</span>
+                                <span class="text-gray-400 text-xs ml-1">/ one-time</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-3 mt-4">
+                            <span class="flex items-center gap-1 text-xs text-gray-600"><i
+                                    class="fa-solid fa-circle-check text-green-500"></i> Mobile Responsive</span>
+                            <span class="flex items-center gap-1 text-xs text-gray-600"><i
+                                    class="fa-solid fa-circle-check text-green-500"></i> 1 Year Hosting</span>
+                            <span class="flex items-center gap-1 text-xs text-gray-600"><i
+                                    class="fa-solid fa-circle-check text-green-500"></i> Free Domain</span>
+                            <span class="flex items-center gap-1 text-xs text-gray-600"><i
+                                    class="fa-solid fa-circle-check text-green-500"></i> SEO Optimized</span>
+                            <span class="flex items-center gap-1 text-xs text-gray-600"><i
+                                    class="fa-solid fa-circle-check text-green-500"></i> WhatsApp Integration</span>
+                        </div>
+                        <a href="#contact"
+                            class="mt-4 inline-block bg-gradient-to-r from-blue-600 to-blue-800 text-white py-2.5 px-8 rounded-xl text-sm font-bold hover:opacity-90 transition">Get
+                            Started</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ WHY CHOOSE US ═══════════ -->
+    <section class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14" data-aos="fade-up">
+                <span
+                    class="text-brand-gold font-bold uppercase tracking-widest text-sm bg-amber-50 px-4 py-2 rounded-full">Our
+                    Advantage</span>
+                <h2 class="text-4xl font-extrabold text-brand-blue mt-5">Why Choose Dhsolution?</h2>
+                <div class="h-1 w-24 bg-brand-gold mx-auto mt-5 rounded-full"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="why-icon-box rounded-2xl p-7 text-center text-white shadow-xl" data-aos="zoom-in"
+                    data-aos-delay="0">
+                    <i class="fa-solid fa-map-marker-alt text-brand-gold text-4xl mb-4"></i>
+                    <h4 class="font-bold text-lg mb-2">100% Local</h4>
+                    <p class="text-gray-400 text-sm">Based in Udaipur — we understand local business needs &amp; culture
+                        deeply.</p>
+                </div>
+                <div class="why-icon-box rounded-2xl p-7 text-center text-white shadow-xl" data-aos="zoom-in"
+                    data-aos-delay="100">
+                    <i class="fa-solid fa-bolt text-brand-gold text-4xl mb-4"></i>
+                    <h4 class="font-bold text-lg mb-2">Fast Delivery</h4>
+                    <p class="text-gray-400 text-sm">Most projects delivered in 7–14 days with regular progress updates.
+                    </p>
+                </div>
+                <div class="why-icon-box rounded-2xl p-7 text-center text-white shadow-xl" data-aos="zoom-in"
+                    data-aos-delay="200">
+                    <i class="fa-solid fa-rupee-sign text-brand-gold text-4xl mb-4"></i>
+                    <h4 class="font-bold text-lg mb-2">Affordable</h4>
+                    <p class="text-gray-400 text-sm">Best-in-class quality at prices friendly to small and medium
+                        businesses.</p>
+                </div>
+                <div class="why-icon-box rounded-2xl p-7 text-center text-white shadow-xl" data-aos="zoom-in"
+                    data-aos-delay="300">
+                    <i class="fa-solid fa-headset text-brand-gold text-4xl mb-4"></i>
+                    <h4 class="font-bold text-lg mb-2">24/7 Support</h4>
+                    <p class="text-gray-400 text-sm">Dedicated WhatsApp support and free maintenance for 3 months
+                        post-delivery.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ SOLAR SECTION ═══════════ -->
+    <section id="solar" class="py-0">
+        <div class="relative h-96 md:h-[500px] overflow-hidden">
+            <img src="images/solar_epc.png" alt="Solar EPC Installation" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-brand-blue/90 to-brand-blue/50"></div>
+            <div class="absolute inset-0 flex items-center">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                    <div class="max-w-lg" data-aos="fade-right">
+                        <span class="text-brand-gold font-bold uppercase tracking-widest text-sm">Clean Energy</span>
+                        <h2 class="text-4xl md:text-5xl font-extrabold text-white mt-3">
+                            <i class="fa-solid fa-sun text-brand-gold mr-3"></i>Solar EPC Solutions
+                        </h2>
+                        <p class="mt-4 text-gray-300 text-lg leading-relaxed">Complete residential &amp; commercial
+                            solar installation across Udaipur. From design and procurement to installation and
+                            commissioning.</p>
+                        <div class="flex flex-wrap gap-4 mt-6">
+                            <div class="flex items-center gap-2 text-white text-sm">
+                                <i class="fa-solid fa-circle-check text-brand-gold"></i> Rooftop Solar
+                            </div>
+                            <div class="flex items-center gap-2 text-white text-sm">
+                                <i class="fa-solid fa-circle-check text-brand-gold"></i> Grid-tied Systems
+                            </div>
+                            <div class="flex items-center gap-2 text-white text-sm">
+                                <i class="fa-solid fa-circle-check text-brand-gold"></i> Net Metering
+                            </div>
+                            <div class="flex items-center gap-2 text-white text-sm">
+                                <i class="fa-solid fa-circle-check text-brand-gold"></i> AMC Services
+                            </div>
+                        </div>
+                        <a href="#contact"
+                            class="mt-8 inline-block bg-brand-gold text-brand-blue font-bold px-8 py-3 rounded-full hover:bg-amber-400 transition shadow-xl">
+                            Get Free Solar Quote
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ TRAVEL SECTION ═══════════ -->
+    <section id="travel" class="py-0">
+        <div class="relative h-96 md:h-[500px] overflow-hidden">
+            <img src="images/travel_udaipur.png" alt="Udaipur Travel" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-l from-brand-blue/90 to-brand-blue/40"></div>
+            <div class="absolute inset-0 flex items-center justify-end">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex justify-end">
+                    <div class="max-w-lg text-right" data-aos="fade-left">
+                        <span class="text-orange-400 font-bold uppercase tracking-widest text-sm">Explore
+                            Rajasthan</span>
+                        <h2 class="text-4xl md:text-5xl font-extrabold text-white mt-3">
+                            Travel &amp; Hospitality <i class="fa-solid fa-map-location-dot text-orange-400 ml-2"></i>
+                        </h2>
+                        <p class="mt-4 text-gray-300 text-lg leading-relaxed">We solve logistics for hotels and provide
+                            seamless experiences for tourists visiting the City of Lakes. Tech-powered hospitality
+                            solutions.</p>
+                        <div class="flex flex-wrap gap-4 mt-6 justify-end">
+                            <div class="flex items-center gap-2 text-white text-sm">
+                                <i class="fa-solid fa-circle-check text-orange-400"></i> Hotel IT Solutions
+                            </div>
+                            <div class="flex items-center gap-2 text-white text-sm">
+                                <i class="fa-solid fa-circle-check text-orange-400"></i> Tour Packages
+                            </div>
+                            <div class="flex items-center gap-2 text-white text-sm">
+                                <i class="fa-solid fa-circle-check text-orange-400"></i> Booking Systems
+                            </div>
+                        </div>
+                        <a href="#contact"
+                            class="mt-8 inline-block bg-orange-500 text-white font-bold px-8 py-3 rounded-full hover:bg-orange-400 transition shadow-xl">
+                            Plan Your Journey
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ TESTIMONIALS ═══════════ -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14" data-aos="fade-up">
+                <span
+                    class="text-brand-tech font-bold uppercase tracking-widest text-sm bg-blue-50 px-4 py-2 rounded-full">Client
+                    Stories</span>
+                <h2 class="text-4xl font-extrabold text-brand-blue mt-5">What Our Clients Say</h2>
+                <div class="h-1 w-24 bg-brand-gold mx-auto mt-5 rounded-full"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card bg-gradient-to-br from-blue-50 to-white border border-blue-100 rounded-2xl p-8 shadow-lg"
+                    data-aos="fade-up" data-aos-delay="0">
+                    <div class="flex gap-1 mb-4">
+                        <i class="fa-solid fa-star text-brand-gold"></i>
+                        <i class="fa-solid fa-star text-brand-gold"></i>
+                        <i class="fa-solid fa-star text-brand-gold"></i>
+                        <i class="fa-solid fa-star text-brand-gold"></i>
+                        <i class="fa-solid fa-star text-brand-gold"></i>
+                    </div>
+                    <p class="text-gray-600 italic mb-6">"Dhsolution built our hotel website in just 10 days. The QR
+                        menu system has reduced our order time by 40%. Excellent work and great support!"</p>
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-12 h-12 rounded-full bg-blue-200 flex items-center justify-center text-blue-700 font-bold text-lg">
+                            R</div>
+                        <div>
+                            <div class="font-bold text-brand-blue">Rajesh Sharma</div>
+                            <div class="text-xs text-gray-400">Hotel Owner, Udaipur</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card bg-gradient-to-br from-amber-50 to-white border border-amber-100 rounded-2xl p-8 shadow-lg"
+                    data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex gap-1 mb-4">
+                        <i class="fa-solid fa-star text-brand-gold"></i>
+                        <i class="fa-solid fa-star text-brand-gold"></i>
+                        <i class="fa-solid fa-star text-brand-gold"></i>
+                        <i class="fa-solid fa-star text-brand-gold"></i>
+                        <i class="fa-solid fa-star text-brand-gold"></i>
+                    </div>
+                    <p class="text-gray-600 italic mb-6">"Got my solar installation done through Dhsolution.
+                        Professional team, clean work, and they handled all the paperwork for net metering. Highly
+                        recommended!"</p>
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-12 h-12 rounded-full bg-amber-200 flex items-center justify-center text-amber-700 font-bold text-lg">
+                            P</div>
+                        <div>
+                            <div class="font-bold text-brand-blue">Priya Mehta</div>
+                            <div class="text-xs text-gray-400">Business Owner, Udaipur</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card bg-gradient-to-br from-green-50 to-white border border-green-100 rounded-2xl p-8 shadow-lg"
+                    data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex gap-1 mb-4">
+                        <i class="fa-solid fa-star text-brand-gold"></i>
+                        <i class="fa-solid fa-star text-brand-gold"></i>
+                        <i class="fa-solid fa-star text-brand-gold"></i>
+                        <i class="fa-solid fa-star text-brand-gold"></i>
+                        <i class="fa-solid fa-star-half-alt text-brand-gold"></i>
+                    </div>
+                    <p class="text-gray-600 italic mb-6">"Our online fashion store gets great traffic now. The design is
+                        beautiful, loads fast on mobile, and WhatsApp integration has boosted our sales. Great team!"
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-12 h-12 rounded-full bg-green-200 flex items-center justify-center text-green-700 font-bold text-lg">
+                            A</div>
+                        <div>
+                            <div class="font-bold text-brand-blue">Anita Jain</div>
+                            <div class="text-xs text-gray-400">Fashion Boutique Owner</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ CONTACT SECTION ═══════════ -->
+    <section id="contact" class="py-24 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-12 items-start">
+                <!-- Left: Info -->
+                <div class="lg:w-2/5" data-aos="fade-right">
+                    <span class="text-brand-gold font-bold uppercase tracking-widest text-sm">Get In Touch</span>
+                    <h2 class="text-4xl font-extrabold text-brand-blue mt-3">Let's Build Something Great</h2>
+                    <p class="mt-4 text-gray-500">Visit our office or reach out online. We respond within 2 hours during
+                        business hours.</p>
+
+                    <div class="mt-8 space-y-5">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-11 h-11 bg-brand-blue rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-location-dot text-brand-gold"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-brand-blue">Office Address</div>
+                                <div class="text-gray-500 text-sm">B-17 Pratap Nagar, Udaipur, Rajasthan – 313001</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-11 h-11 bg-brand-blue rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-phone text-brand-gold"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-brand-blue">Phone / WhatsApp</div>
+                                <a href="tel:+917575882581" class="text-brand-tech text-sm hover:underline">+91
+                                    7575882581</a>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-11 h-11 bg-brand-blue rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-envelope text-brand-gold"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-brand-blue">Email</div>
+                                <a href="mailto:geminstitute13@gmail.com"
+                                    class="text-brand-tech text-sm hover:underline">geminstitute13@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-11 h-11 bg-brand-blue rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-clock text-brand-gold"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-brand-blue">Working Hours</div>
+                                <div class="text-gray-500 text-sm">Mon – Sat: 9:00 AM – 7:00 PM</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- WhatsApp Button -->
+                    <a href="https://wa.me/917575882581" target="_blank"
+                        class="mt-8 inline-flex items-center gap-3 bg-green-500 text-white font-bold px-6 py-3 rounded-full hover:bg-green-600 transition shadow-lg shadow-green-200">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i> Chat on WhatsApp
+                    </a>
+                </div>
+
+                <!-- Right: Form -->
+                <div class="lg:w-3/5" data-aos="fade-left">
+                    <div class="bg-white rounded-3xl shadow-2xl overflow-hidden p-10">
+                        <h3 class="text-2xl font-bold text-brand-blue mb-6">Send Us a Message</h3>
+                        <form id="contactForm" onsubmit="handleFormSubmit(event)">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label class="block text-gray-700 text-sm font-bold mb-2">Your Name</label>
+                                    <input
+                                        class="w-full border-2 border-gray-200 rounded-xl py-3 px-4 text-gray-700 focus:outline-none focus:border-brand-tech transition"
+                                        type="text" placeholder="Rajesh Sharma" required>
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 text-sm font-bold mb-2">Phone Number</label>
+                                    <input
+                                        class="w-full border-2 border-gray-200 rounded-xl py-3 px-4 text-gray-700 focus:outline-none focus:border-brand-tech transition"
+                                        type="tel" placeholder="+91 98765 43210" required>
+                                </div>
+                            </div>
+                            <div class="mb-6">
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Interested In</label>
+                                <select
+                                    class="w-full border-2 border-gray-200 rounded-xl py-3 px-4 text-gray-700 focus:outline-none focus:border-brand-tech transition appearance-none">
+                                    <option>Festival Branding Video (₹300)</option>
+                                    <option>QR Menu System (₹2,000)</option>
+                                    <option>Business Website Package (₹5,999)</option>
+                                    <option>App Development</option>
+                                    <option>Solar EPC Installation</option>
+                                    <option>Travel / Hotel IT Solutions</option>
+                                </select>
+                            </div>
+                            <div class="mb-6">
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Message (Optional)</label>
+                                <textarea
+                                    class="w-full border-2 border-gray-200 rounded-xl py-3 px-4 text-gray-700 focus:outline-none focus:border-brand-tech transition"
+                                    rows="4" placeholder="Tell us about your project..."></textarea>
+                            </div>
+                            <button
+                                class="w-full bg-brand-blue text-white font-bold py-4 px-6 rounded-xl hover:bg-blue-900 transition text-base flex items-center justify-center gap-2"
+                                type="submit">
+                                <i class="fa-solid fa-paper-plane"></i> Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ FOOTER ═══════════ -->
+    <footer class="bg-brand-blue text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-9 h-9 bg-brand-gold rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-layer-group text-brand-blue text-lg"></i>
+                        </div>
+                        <span class="font-bold text-2xl">Dh<span class="text-brand-gold">solution</span></span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">Udaipur's trusted partner for IT, Solar, and Travel
+                        solutions. Building digital futures since 2022.</p>
+                    <div class="flex gap-4 mt-5">
+                        <a href="#"
+                            class="w-9 h-9 bg-white/10 hover:bg-brand-gold hover:text-brand-blue rounded-lg flex items-center justify-center transition text-gray-300">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="#"
+                            class="w-9 h-9 bg-white/10 hover:bg-brand-gold hover:text-brand-blue rounded-lg flex items-center justify-center transition text-gray-300">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/917575882581" target="_blank"
+                            class="w-9 h-9 bg-white/10 hover:bg-green-500 rounded-lg flex items-center justify-center transition text-gray-300">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4 text-brand-gold">Services</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#it-solutions" class="hover:text-white transition">Website Development</a></li>
+                        <li><a href="#it-solutions" class="hover:text-white transition">App Development</a></li>
+                        <li><a href="#it-solutions" class="hover:text-white transition">QR Menu System</a></li>
+                        <li><a href="#it-solutions" class="hover:text-white transition">Festival Branding Videos</a>
+                        </li>
+                        <li><a href="#solar" class="hover:text-white transition">Solar EPC Installation</a></li>
+                        <li><a href="#travel" class="hover:text-white transition">Travel &amp; Hospitality IT</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4 text-brand-gold">Contact</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-brand-gold"></i>
+                            B-17 Pratap Nagar, Udaipur</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-phone text-brand-gold"></i> +91
+                            7575882581</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-envelope text-brand-gold"></i>
+                            geminstitute13@gmail.com</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-clock text-brand-gold"></i> Mon–Sat:
+                            9AM – 7PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="section-divider mt-12 mb-6"></div>
+            <div class="text-center text-gray-500 text-sm">
+                &copy; 2025 Dhsolution. All rights reserved. | Udaipur, Rajasthan
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top -->
+    <button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"
+        class="fixed bottom-8 right-8 w-12 h-12 bg-brand-gold text-brand-blue rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition z-50">
+        <i class="fa-solid fa-chevron-up text-lg font-bold"></i>
+    </button>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Init AOS
+        AOS.init({ duration: 700, once: true, offset: 80 });
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menuIcon');
+            menu.classList.toggle('hidden');
+            icon.className = menu.classList.contains('hidden') ? 'fa-solid fa-bars text-xl' : 'fa-solid fa-xmark text-xl';
+        }
+
+        // Scroll effects
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            const btn = document.getElementById('scrollTop');
+            if (window.scrollY > 80) {
+                nav.classList.add('nav-scrolled');
+                btn.classList.add('visible');
+            } else {
+                nav.classList.remove('nav-scrolled');
+                btn.classList.remove('visible');
+            }
+        });
+
+        // Form submit
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            btn.innerHTML = '<i class="fa-solid fa-circle-check mr-2"></i> Message Sent!';
+            btn.classList.add('bg-green-600');
+            btn.classList.remove('bg-brand-blue');
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fa-solid fa-paper-plane mr-2"></i> Send Message';
+                btn.classList.remove('bg-green-600');
+                btn.classList.add('bg-brand-blue');
+                e.target.reset();
+            }, 3000);
+        }
+    </script>
+</body>
+
+</html>
